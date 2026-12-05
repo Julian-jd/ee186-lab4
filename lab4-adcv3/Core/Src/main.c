@@ -57,7 +57,7 @@
 /* USER CODE BEGIN PV */
 uint32_t sine[NS];
 const float notes[8] = {262.0f, 294.0f, 330.0f, 349.0f,
-                        392.0f, 440.0f, 494.0f, 523.0f};   // C major, C4 to C5
+		392.0f, 440.0f, 494.0f, 523.0f};   // C major, C4 to C5
 int lastIdx = -1;
 
 /* USER CODE END PV */
@@ -72,10 +72,11 @@ void SystemClock_Config(void);
 /* USER CODE BEGIN 0 */
 void changeNote(float freq)
 {
-  uint32_t arr = (uint32_t)(TIMER_CLK / (freq * NS)) - 1;
-  __HAL_TIM_SET_AUTORELOAD(&htim6, arr);
-  if (__HAL_TIM_GET_COUNTER(&htim6) > arr) __HAL_TIM_SET_COUNTER(&htim6, 0);
+	uint32_t arr = (uint32_t)(TIMER_CLK / (freq * NS)) - 1;
+	__HAL_TIM_SET_AUTORELOAD(&htim6, arr);
+	if (__HAL_TIM_GET_COUNTER(&htim6) > arr) __HAL_TIM_SET_COUNTER(&htim6, 0);
 }
+
 
 /* USER CODE END 0 */
 
@@ -130,9 +131,9 @@ int main(void)
 		/* USER CODE BEGIN 3 */
 		uint32_t sum = 0;
 		for (int i = 0; i < 8; i++) {
-		  HAL_ADC_Start(&hadc1);
-		  HAL_ADC_PollForConversion(&hadc1, HAL_MAX_DELAY);
-		  sum += HAL_ADC_GetValue(&hadc1);
+			HAL_ADC_Start(&hadc1);
+			HAL_ADC_PollForConversion(&hadc1, HAL_MAX_DELAY);
+			sum += HAL_ADC_GetValue(&hadc1);
 		}
 		HAL_ADC_Stop(&hadc1);
 		int32_t avg = sum / 8;
@@ -142,8 +143,8 @@ int main(void)
 
 		int idx = (avg - ADC_MIN) * 8 / (ADC_MAX - ADC_MIN + 1);   // 0 to 7
 		if (idx != lastIdx) {
-		  changeNote(notes[idx]);
-		  lastIdx = idx;
+			changeNote(notes[idx]);
+			lastIdx = idx;
 		}
 		printf("ADC=%ld  note=%d  f=%d Hz\r\n", avg, idx, (int)notes[idx]);
 		HAL_Delay(20);

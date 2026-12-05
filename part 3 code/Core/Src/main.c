@@ -1,3 +1,5 @@
+//Part 3 code 
+
 /* USER CODE BEGIN Header */
 /**
  ******************************************************************************
@@ -118,8 +120,7 @@ int main(void)
 
 		/* USER CODE BEGIN 3 */
 //		HAL_DAC_SetValue(&hdac1, DAC_CHANNEL_1, DAC_ALIGN_12B_R, dacVal);
-//		HAL_Delay(5);                       // let the output settle
-//
+//		HAL_Delay(5); 
 //		HAL_ADC_Start(&hadc1);
 //		HAL_ADC_PollForConversion(&hadc1, HAL_MAX_DELAY);
 //		uint32_t adcVal = HAL_ADC_GetValue(&hadc1);
@@ -130,12 +131,11 @@ int main(void)
 //		printf("DAC=%ld mV, ADC=%ld mV, (ADC-DAC)=%ld mV\r\n",
 //				dac_mV, adc_mV, adc_mV - dac_mV);
 //
-//		// sweep up to max, then down to min, repeat
+//		// repeating the sweep moving max val to min val
 //		int32_t next = (int32_t)dacVal + step;
 //		if (next > 4095) { next = 4095; step = -step; }
 //		else if (next < 0) { next = 0; step = -step; }
 //		dacVal = (uint32_t)next;
-//
 //		HAL_Delay(50);
 	}
 	/* USER CODE END 3 */

@@ -1,5 +1,4 @@
-../Core/Src/main.c:73:6:changeNote	2
-../Core/Src/main.c:86:5:main	6
-../Core/Src/main.c:158:6:SystemClock_Config	4
-../Core/Src/main.c:199:5:__io_putchar	1
-../Core/Src/main.c:210:6:Error_Handler	1
+../Core/Src/main.c:72:5:main	2
+../Core/Src/main.c:146:6:SystemClock_Config	4
+../Core/Src/main.c:187:5:__io_putchar	1
+../Core/Src/main.c:198:6:Error_Handler	1
